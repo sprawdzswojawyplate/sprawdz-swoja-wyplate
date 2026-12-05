@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sprawdź swoją wypłatę w Niemczech. Prosty kalkulator wynagrodzenia brutto i praktyczna pomoc w zrozumieniu Lohnabrechnung.">
+<title>Sprawdź swoją wypłatę | Niemiecka Lohnabrechnung</title>
+<style>
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #64748b;
+  --primary: #176b55;
+  --primary-dark: #10513f;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: #102b27;
+  color: white;
+  padding: 18px 22px;
+}
+nav {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand { font-size: 19px; font-weight: 700; }
+nav a { color: white; text-decoration: none; font-size: 14px; }
+.hero {
+  background: #102b27;
+  color: white;
+  padding: 65px 22px 75px;
+  text-align: center;
+}
+.hero-content { max-width: 760px; margin: auto; }
+.hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 0 0 20px; }
+.hero p { color: #d3e2dd; font-size: 18px; }
+.container { max-width: 1050px; margin: auto; padding: 35px 20px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+}
+h2 { margin-top: 0; font-size: 25px; }
+.subtitle { color: var(--muted); margin-top: -10px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  padding: 14px 20px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: var(--primary-dark); }
+.calculate { width: 100%; margin-top: 22px; }
+.results {
+  display: none;
+  background: #edf7f2;
+  border: 1px solid #c8e5d7;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 22px;
+}
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 0;
+  border-bottom: 1px solid #d5e9dd;
+}
+.result-row:last-child { border-bottom: 0; }
+.result-value { font-weight: 700; text-align: right; }
+.notice { color: var(--muted); font-size: 13px; margin-top: 18px; }
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.feature {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.price { font-size: 30px; font-weight: 700; color: var(--primary); }
+.tag {
+  display: inline-block;
+  background: #e6f3ed;
+  color: #176b55;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+footer {
+  background: #102b27;
+  color: #d3e2dd;
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  nav { align-items: flex-start; flex-direction: column; }
+  .form-grid, .feature-grid { grid-template-columns: 1fr; }
+  .card { padding: 19px; }
+  .hero { padding: 48px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">Sprawdź swoją wypłatę</div>
+    <a href="#kalkulator">Kalkulator</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">Dla Polaków pracujących w Niemczech</span>
+    <h1>Rozumiej swoją wypłatę. Kontroluj swoje wynagrodzenie.</h1>
+    <p>Proste narzędzia i wyjaśnienia, które pomagają zrozumieć niemiecki pasek wypłaty – Lohnabrechnung.</p>
+    <a href="#kalkulator"><button type="button">Sprawdź swoje wynagrodzenie</button></a>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="card" id="kalkulator">
+  <h2>Kalkulator wynagrodzenia brutto</h2>
+  <p class="subtitle">Porównaj wyliczone wynagrodzenie z kwotą Gesamtbrutto na pasku wypłaty.</p>
+
+  <div class="form-grid">
+    <div>
+      <label for="rate">Stawka godzinowa brutto (€)</label>
+      <input id="rate" type="number" min="0.01" step="0.01" value="16">
+    </div>
+    <div>
+      <label for="regular">Zwykłe godziny pracy</label>
+      <input id="regular" type="number" min="0" step="0.01" value="160">
+    </div>
+    <div>
+      <label for="overtime">Nadgodziny (Überstunden)</label>
+      <input id="overtime" type="number" min="0" step="0.01" value="10">
+    </div>
+    <div>
+      <label for="bonus">Dodatek za nadgodziny (€)</label>
+      <input id="bonus" type="number" min="0" step="0.01" value="0">
+    </div>
+    <div>
+      <label for="other">Pozostałe dodatki i premie (€)</label>
+      <input id="other" type="number" min="0" step="0.01" value="0">
+    </div>
+    <div>
+      <label for="gross">Gesamtbrutto z paska (€)</label>
+      <input id="gross" type="number" min="0" step="0.01" value="2720">
+    </div>
+  </div>
+
+  <button class="calculate" type="button" onclick="calculate()">Oblicz wynagrodzenie</button>
+
+  <div class="results" id="results" aria-live="polite">
+    <h3>Wynik porównania</h3>
+    <div class="result-row">
+      <span>Wyliczone Gesamtbrutto</span>
+      <span class="result-value" id="calculated"></span>
+    </div>
+    <div class="result-row">
+      <span>Gesamtbrutto z paska</span>
+      <span class="result-value" id="reported"></span>
+    </div>
+    <div class="result-row">
+      <span>Różnica (pasek minus wyliczenie)</span>
+      <span class="result-value" id="difference"></span>
+    </div>
+    <h3 id="message"></h3>
+  </div>
+
+  <p class="notice">
+    Kalkulator wykonuje podstawowe porównanie arytmetyczne. Nadgodziny są liczone według zwykłej stawki, a ich dodatek wpisuje się osobno. Wynik nie jest pełną kontrolą listy płac ani poradą prawną lub podatkową. Nie uwzględnia m.in. urlopu, chorobowego, rozliczeń ryczałtowych ani szczególnych zasad umowy.
+  </p>
+</section>
+
+<section class="card" id="poradnik">
+  <span class="tag">Bezpłatnie</span>
+  <h2>Darmowy przewodnik po niemieckim pasku wypłaty</h2>
+  <p>Dowiedz się, co oznaczają najważniejsze niemieckie pojęcia, składki i potrącenia. Przygotowujemy praktyczny przewodnik w języku polskim.</p>
+  <p><strong>PDF będzie dostępny po zakończeniu przygotowania i weryfikacji.</strong></p>
+</section>
+
+<section class="card" id="pro">
+  <span class="tag">W przygotowaniu</span>
+  <h2>Pakiet PRO – praktyczna kontrola wypłaty</h2>
+  <p>Rozszerzony zestaw narzędzi dla osób, które chcą dokładniej kontrolować swoje wynagrodzenie.</p>
+  <div class="price">49 zł</div>
+  <div class="feature-grid">
+    <div class="feature">📘 Rozszerzony przewodnik PDF</div>
+    <div class="feature">📊 Arkusz kontroli wynagrodzenia</div>
+    <div class="feature">📖 Rozszerzony słownik niemieckich pojęć</div>
+    <div class="feature">☑️ Lista kontrolna wypłaty</div>
+    <div class="feature">✉️ Gotowe wiadomości do kadr po niemiecku</div>
+    <div class="feature">🧭 Instrukcja postępowania przy rozbieżnościach</div>
+  </div>
+  <p class="notice">Cena testowa. Produkt nie jest jeszcze dostępny w sprzedaży.</p>
+</section>
+
+<section class="card" id="kontakt">
+  <h2>Masz pytania lub sugestie?</h2>
+  <p>Pracujemy nad rozwojem narzędzia. Wkrótce uruchomimy możliwość zapisu na listę zainteresowanych.</p>
+  <p class="notice">Formularz zapisu nie jest jeszcze aktywny. Nie wpisuj tutaj danych osobowych ani informacji o wynagrodzeniu.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Sprawdź swoją wypłatę | Projekt edukacyjny</p>
+  <p>Wyniki kalkulatora mają charakter orientacyjny i nie stanowią porady prawnej, podatkowej ani księgowej.</p>
+</footer>
+
+<script>
+function calculate() {
+  const ids = ["rate", "regular", "overtime", "bonus", "other", "gross"];
+  const values = ids.map(id => Number(document.getElementById(id).value));
+
+  if (values.some(v => !Number.isFinite(v) || v < 0)) {
+    alert("Wpisz poprawne, nieujemne wartości.");
+    return;
+  }
+
+  const [rate, regular, overtime, bonus, other, gross] = values;
+
+  if (rate <= 0) {
+    alert("Stawka godzinowa musi być większa od zera.");
+    return;
+  }
+
+  const calculated = Math.round(
+    (rate * (regular + overtime) + bonus + other) * 100
+  ) / 100;
+
+  const difference = Math.round((gross - calculated) * 100) / 100;
+  const euro = value => value.toLocaleString("pl-PL", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " €";
+
+  document.getElementById("calculated").textContent = euro(calculated);
+  document.getElementById("reported").textContent = euro(gross);
+  document.getElementById("difference").textContent =
+    (difference > 0 ? "+" : "") + euro(difference);
+
+  let message = "";
+  if (difference === 0) {
+    message = "Kwoty są zgodne.";
+  } else if (difference < 0) {
+    message = "Kwota na pasku jest niższa od wyliczenia. Sprawdź szczegóły rozliczenia.";
+  } else {
+    message = "Kwota na pasku jest wyższa od wyliczenia. Sprawdź uwzględnione składniki.";
+  }
+
+  document.getElementById("message").textContent = message;
+  document.getElementById("results").style.display = "block";
+}
+</script>
+
+</body>
+</html>
