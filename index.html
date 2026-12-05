@@ -283,7 +283,57 @@ footer {
   border-radius: 12px;
 }
 .demo-pro h3 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 30px); line-height: 1.18; }
-.demo-pro p { margin: 0; }
+.demo-pro p { margin: 0 0 14px; }
+.calendar-demo {
+  margin: 24px 0 28px;
+  padding: clamp(14px, 3vw, 24px);
+  background: #f5faf6;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  scroll-margin-top: 18px;
+}
+.calendar-demo h3 { margin: 0 0 6px; font-size: clamp(20px, 3vw, 25px); }
+.demo-intro, .demo-caption { color: var(--muted); margin: 0; }
+.demo-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 16px 0 12px;
+}
+.demo-days button {
+  --tile: white;
+  padding: 7px 2px;
+  min-height: 57px;
+  background: var(--tile);
+  border: 2px solid #d5e3da;
+  color: #153b30;
+  font-size: 1rem;
+}
+.demo-days button span { display: block; font-size: .68rem; font-weight: 650; }
+.demo-days button[data-state="plan"] { --tile: #fff0d1; }
+.demo-days button[data-state="work"] { --tile: #e1f1e8; }
+.demo-days button.is-holiday {
+  border-color: transparent;
+  background: linear-gradient(var(--tile),var(--tile)) padding-box, linear-gradient(125deg,#77778f,#b6a1e6,#fbfaff,#8cc8ba,#c084c5,#71869d) border-box;
+}
+.demo-days button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #0b5b46; }
+.calendar-demo button:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
+.demo-controls { display: flex; gap: 7px; flex-wrap: wrap; }
+.demo-controls button {
+  min-height: 44px;
+  padding: 7px 10px;
+  background: white;
+  border: 1px solid #c5d9cf;
+  color: #153b30;
+  font-size: .83rem;
+}
+.demo-controls button:enabled:hover { background: #e1f0e6; }
+.demo-controls button:disabled { opacity: .55; cursor: default; }
+.demo-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin: 15px 0 8px; }
+.demo-summary div { min-width: 0; padding: 8px 6px; border-radius: 10px; background: #e6f3ed; }
+.demo-summary dt { color: #405e53; font-size: .71rem; }
+.demo-summary dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; font-size: clamp(.82rem, 1.9vw, 1.05rem); }
+.demo-caption { font-size: .82rem; }
 @media (max-width: 560px) {
   .demo-pro { grid-template-columns: minmax(0, 1fr); }
   .demo-pro img { width: min(100%, 235px); margin-inline: auto; }
@@ -392,15 +442,40 @@ footer {
 
 <section class="card" id="pro">
   <h2>Pakiet PRO – sprawdź, skąd bierze się kwota przelewu</h2>
-  <p>Zapisuj zmiany i przerwy w Grafiku PRO. Na koniec miesiąca porównaj wyliczone brutto z paskiem, a z przewodnikiem prześledź potrącenia, zaliczki i kwotę przelewu.</p>
+  <p>Zapisuj zmiany i przerwy, sprawdzaj wypracowane brutto i oszacuj, ile wpłynie na konto. Gdy dostaniesz niemiecki pasek wypłaty, porównaj go z wyliczeniem i sprawdź poszczególne pozycje w przewodniku.</p>
   <div class="demo-pro" id="apka" aria-labelledby="apka-demo-title">
     <img src="./assets/apka-pro-okladka.webp" width="720" height="1280" loading="lazy" decoding="async"
-      alt="Kalendarz Grafiku PRO z pięcioma zapisanymi zmianami oraz prognozą 700 euro brutto za 40 godzin.">
+      alt="Podgląd mobilnego kalendarza zmian w Grafiku PRO.">
     <div>
       <h3 id="apka-demo-title">Grafik PRO w praktyce</h3>
-      <p>Zapisuj zmiany i przerwy w kilka kliknięć. Grafik PRO zliczy godziny i oszacuje, ile zarobisz brutto do końca miesiąca. Gdy dostaniesz pasek wypłaty, masz z czym go porównać.</p>
+      <p>Zaznacz kilka dni naraz, ułóż grafik i potwierdź przepracowane zmiany jednym kliknięciem. Przy pracy na zmiany możesz zapisać dwa szablony i układać grafik w rotacji A/B.</p>
+      <a class="guide-download" href="#demo-grafiku">Wypróbuj darmowe demo</a>
     </div>
   </div>
+  <section class="calendar-demo" id="demo-grafiku" aria-labelledby="demo-title">
+    <h3 id="demo-title">Wypróbuj Grafik PRO na przykładowym tygodniu</h3>
+    <p class="demo-intro">Zaznacz dni i dodaj zmiany. Potem zaznacz je ponownie, żeby potwierdzić pracę lub dodać święto. Demo używa stawki 17,50 €/h, zmian po 8 godzin po przerwie i przykładowego dodatku świątecznego 100%.</p>
+    <div class="demo-days" role="group" aria-label="Dni przykładowego tygodnia">
+      <button type="button" data-demo-day aria-pressed="false">Pn<span>Wolne</span></button>
+      <button type="button" data-demo-day aria-pressed="false">Wt<span>Wolne</span></button>
+      <button type="button" data-demo-day aria-pressed="false">Śr<span>Wolne</span></button>
+      <button type="button" data-demo-day aria-pressed="false">Czw<span>Wolne</span></button>
+      <button type="button" data-demo-day aria-pressed="false">Pt<span>Wolne</span></button>
+    </div>
+    <div class="demo-controls" aria-label="Akcje przykładowego grafiku">
+      <button type="button" data-demo-action="select">Zaznacz 5 dni</button>
+      <button type="button" data-demo-action="plan" disabled>Dodaj do grafiku</button>
+      <button type="button" data-demo-action="work" disabled>Potwierdź pracę</button>
+      <button type="button" data-demo-action="holiday" disabled>Oznacz święto</button>
+      <button type="button" data-demo-action="reset">Odtwórz od początku</button>
+    </div>
+    <dl class="demo-summary" aria-live="polite">
+      <div><dt>Przepracowano</dt><dd id="demo-worked">0 h</dd></div>
+      <div><dt>Brutto wypracowane</dt><dd id="demo-earned">0,00 €</dd></div>
+      <div><dt>Prognoza brutto</dt><dd id="demo-forecast">0,00 €</dd></div>
+    </dl>
+    <p class="demo-caption">Przykładowe dane znikają po odświeżeniu strony.</p>
+  </section>
   <p><strong class="price">49 zł</strong> <strong>jednorazowo. Bez abonamentu.</strong><br>W pakiecie otrzymasz Grafik PRO i przewodnik PDF po niemieckim pasku wypłaty.<br><small>Sprzedaż jeszcze nie ruszyła.</small></p>
   <div class="feature-grid">
     <article class="feature">
@@ -409,7 +484,11 @@ footer {
     </article>
     <article class="feature">
       <h3>Grafik PRO</h3>
-      <p>Dziennik godzin i wypłaty w przeglądarce. Zapisuj zmiany, sprawdzaj wypracowane brutto i prognozę z grafiku. Wpisy zapisują się na Twoim urządzeniu.</p>
+      <p>Sprawdzaj godziny, wypracowane brutto i prognozę. Święta mają opalizującą ramkę i własny dodatek procentowy. Możesz usunąć tylko święta, zmiany wybranego typu lub wyczyścić kalendarz. Wpisy zapisują się w przeglądarce na Twoim urządzeniu.</p>
+    </article>
+    <article class="feature">
+      <h3>Prognoza netto i przelewu</h3>
+      <p>Wybierz klasę podatkową i ubezpieczenie. Grafik szacuje niemiecki podatek, składki i netto według zasad na 2026 r. Od prognozy przelewu odlicza też wpisane potrącenia po netto, np. czynsz za zakwaterowanie agencyjne.</p>
     </article>
     <article class="feature">
       <h3>Niemieckie pojęcia po polsku</h3>
@@ -421,12 +500,6 @@ footer {
     </article>
   </div>
   <p><a href="#poradnik">Zobacz darmowy poradnik</a></p>
-</section>
-
-<section class="card" id="kontakt">
-  <h2>Masz pytania lub sugestie?</h2>
-  <p>Pracujemy nad rozwojem narzędzia. Wkrótce uruchomimy możliwość zapisu na listę zainteresowanych.</p>
-  <p class="notice">Formularz zapisu nie jest jeszcze aktywny. Nie wpisuj tutaj danych osobowych ani informacji o wynagrodzeniu.</p>
 </section>
 
 </main>
@@ -480,6 +553,62 @@ function calculate() {
   document.getElementById("message").textContent = message;
   document.getElementById("results").style.display = "block";
 }
+</script>
+<script>
+(() => {
+  const demo = document.getElementById("demo-grafiku");
+  const dayButtons = [...demo.querySelectorAll("[data-demo-day]")];
+  const actionButtons = [...demo.querySelectorAll("[data-demo-action]")];
+  const days = dayButtons.map(button => ({ name: button.firstChild.textContent, selected: false, status: "", holiday: false }));
+  const money = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "EUR" });
+  const dayPay = day => day.holiday ? 280 : 140;
+  const pay = list => list.reduce((sum, day) => sum + dayPay(day), 0);
+  function renderDemo() {
+    const selection = days.filter(day => day.selected);
+    const worked = days.filter(day => day.status === "work");
+    for (const [index, day] of days.entries()) {
+      const button = dayButtons[index];
+      const label = day.status === "work" ? "Praca" : day.status === "plan" ? "Grafik" : "Wolne";
+      button.dataset.state = day.status;
+      button.setAttribute("aria-pressed", String(day.selected));
+      button.setAttribute("aria-label", day.name + " · " + label + (day.holiday ? " · święto" : ""));
+      button.classList.toggle("is-holiday", day.holiday);
+      button.querySelector("span").textContent = day.holiday ? label + " ✦" : label;
+    }
+    for (const button of actionButtons) {
+      const action = button.dataset.demoAction;
+      if (action === "plan") button.disabled = !selection.some(day => !day.status);
+      if (action === "work") button.disabled = !selection.some(day => day.status === "plan");
+      if (action === "holiday") button.disabled = !selection.some(day => !day.holiday);
+    }
+    document.getElementById("demo-worked").textContent = (worked.length * 8) + " h";
+    document.getElementById("demo-earned").textContent = money.format(pay(worked));
+    document.getElementById("demo-forecast").textContent = money.format(pay(days.filter(day => day.status)));
+  }
+  for (const [index, button] of dayButtons.entries()) {
+    button.addEventListener("click", () => {
+      days[index].selected = !days[index].selected;
+      renderDemo();
+    });
+  }
+  for (const button of actionButtons) {
+    button.addEventListener("click", () => {
+      const action = button.dataset.demoAction;
+      for (const day of days) {
+        if (action === "reset") Object.assign(day, { selected: false, status: "", holiday: false });
+        else if (action === "select") day.selected = true;
+        else if (day.selected) {
+          if (action === "plan" && !day.status) day.status = "plan";
+          if (action === "work" && day.status === "plan") day.status = "work";
+          if (action === "holiday") day.holiday = true;
+          day.selected = false;
+        }
+      }
+      renderDemo();
+    });
+  }
+  renderDemo();
+})();
 </script>
 
 </body>
