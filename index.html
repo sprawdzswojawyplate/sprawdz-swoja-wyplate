@@ -83,6 +83,20 @@ button {
   cursor: pointer;
 }
 button:hover { background: var(--primary-dark); }
+.guide-download {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.guide-download:hover { background: var(--primary-dark); }
+.guide-download:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 3px;
+}
 .calculate { width: 100%; margin-top: 22px; }
 .results {
   display: none;
@@ -215,8 +229,8 @@ footer {
 <section class="card" id="poradnik">
   <span class="tag">Bezpłatnie</span>
   <h2>Darmowy przewodnik po niemieckim pasku wypłaty</h2>
-  <p>Dowiedz się, co oznaczają najważniejsze niemieckie pojęcia, składki i potrącenia. Przygotowujemy praktyczny przewodnik w języku polskim.</p>
-  <p><strong>PDF będzie dostępny po zakończeniu przygotowania i weryfikacji.</strong></p>
+  <p>Poznaj najważniejsze pola niemieckiego paska wypłaty i sprawdź kwotę brutto w kalkulatorze na przykładzie. Poradnik po polsku ma 2 strony.</p>
+  <a class="guide-download" href="./Sprawdz-swoja-wyplate-Darmowy-poradnik.pdf" download>Pobierz poradnik (PDF)</a>
 </section>
 
 <section class="card" id="pro">
