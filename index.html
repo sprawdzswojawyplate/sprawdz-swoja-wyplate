@@ -39,6 +39,27 @@ nav {
 }
 .brand { font-size: 19px; font-weight: 700; }
 nav a { color: white; text-decoration: none; font-size: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.hero-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-actions .hero-primary { background: var(--primary); }
+.hero-actions .hero-primary:hover { background: var(--primary-dark); }
+.hero-actions .hero-secondary { border-color: #accbbd; }
+.hero-actions .hero-secondary:hover { background: #22443c; }
+.hero-actions a:focus-visible { outline: 2px solid #e6f3ed; outline-offset: 3px; }
+#apka { scroll-margin-top: 18px; }
 .hero {
   background: #102b27;
   color: white;
@@ -149,6 +170,29 @@ footer {
   .card { padding: 19px; }
   .hero { padding: 48px 20px; }
 }
+.demo-pro {
+  display: grid;
+  grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 42px);
+  margin: 24px 0;
+  padding: clamp(15px, 3vw, 26px);
+  border-radius: 18px;
+  background: #e8f3ec;
+}
+.demo-pro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+}
+.demo-pro h3 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 30px); line-height: 1.18; }
+.demo-pro p { margin: 0; }
+@media (max-width: 560px) {
+  .demo-pro { grid-template-columns: minmax(0, 1fr); }
+  .demo-pro img { width: min(100%, 235px); margin-inline: auto; }
+}
 </style>
 </head>
 <body>
@@ -156,7 +200,10 @@ footer {
 <header>
   <nav>
     <div class="brand">Sprawdź swoją wypłatę</div>
-    <a href="#kalkulator">Kalkulator</a>
+    <div class="nav-links">
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#apka">Apka PRO</a>
+    </div>
   </nav>
 </header>
 
@@ -165,7 +212,10 @@ footer {
     <span class="tag">Dla Polaków pracujących w Niemczech</span>
     <h1>Rozumiej swoją wypłatę. Kontroluj swoje wynagrodzenie.</h1>
     <p>Proste narzędzia i wyjaśnienia, które pomagają zrozumieć niemiecki pasek wypłaty – Lohnabrechnung.</p>
-    <a href="#kalkulator"><button type="button">Sprawdź swoje wynagrodzenie</button></a>
+    <div class="hero-actions">
+      <a class="hero-primary" href="#kalkulator">Sprawdź swoje wynagrodzenie</a>
+      <a class="hero-secondary" href="#apka">Zobacz apkę PRO</a>
+    </div>
   </div>
 </section>
 
@@ -234,19 +284,36 @@ footer {
 </section>
 
 <section class="card" id="pro">
-  <span class="tag">W przygotowaniu</span>
-  <h2>Pakiet PRO – praktyczna kontrola wypłaty</h2>
-  <p>Rozszerzony zestaw narzędzi dla osób, które chcą dokładniej kontrolować swoje wynagrodzenie.</p>
-  <div class="price">49 zł</div>
-  <div class="feature-grid">
-    <div class="feature">📘 Rozszerzony przewodnik PDF</div>
-    <div class="feature">📊 Arkusz kontroli wynagrodzenia</div>
-    <div class="feature">📖 Rozszerzony słownik niemieckich pojęć</div>
-    <div class="feature">☑️ Lista kontrolna wypłaty</div>
-    <div class="feature">✉️ Gotowe wiadomości do kadr po niemiecku</div>
-    <div class="feature">🧭 Instrukcja postępowania przy rozbieżnościach</div>
+  <h2>Pakiet PRO – sprawdź, skąd bierze się kwota przelewu</h2>
+  <p>Zapisuj zmiany i przerwy w interaktywnym dzienniku pracy. Na koniec miesiąca porównaj wyliczone brutto z paskiem, a z przewodnikiem prześledź potrącenia, zaliczki i kwotę przelewu.</p>
+  <div class="demo-pro" id="apka" aria-labelledby="apka-demo-title">
+    <img src="./assets/apka-pro-okladka.webp" width="720" height="1280" loading="lazy" decoding="async"
+      alt="Kalendarz apki PRO z pięcioma zapisanymi zmianami oraz prognozą 700 euro brutto za 40 godzin.">
+    <div>
+      <h3 id="apka-demo-title">Ułóż grafik i zobacz prognozę brutto</h3>
+      <p>Na przykładzie obok pięć zmian daje 40 godzin. Przy stawce 17,50 € za godzinę plansza pokazuje prognozę 700 € brutto.</p>
+    </div>
   </div>
-  <p class="notice">Cena testowa. Produkt nie jest jeszcze dostępny w sprzedaży.</p>
+  <p><strong class="price">49 zł</strong> za przewodnik PDF i interaktywną planszę. Sprzedaż jeszcze nie ruszyła.</p>
+  <div class="feature-grid">
+    <article class="feature">
+      <h3>14-stronicowy przewodnik PDF</h3>
+      <p>Prześledź fikcyjny pasek od brutto do przelewu. Zobacz, jak sprawdzić brakujące godziny, korektę i rozliczenie zaliczki.</p>
+    </article>
+    <article class="feature">
+      <h3>Interaktywna plansza godzin pracy</h3>
+      <p>Dodawaj zmiany w kalendarzu i sprawdzaj wypracowane brutto oraz prognozę z grafiku. Plansza otwiera się w przeglądarce i zapisuje wpisy na urządzeniu.</p>
+    </article>
+    <article class="feature">
+      <h3>Niemieckie pojęcia po polsku</h3>
+      <p>Sprawdź, gdzie szukać podstawy podatku, składek i kwoty do wypłaty oraz jak porównać je z przelewem.</p>
+    </article>
+    <article class="feature">
+      <h3>Cztery wzory wiadomości do działu płac</h3>
+      <p>Wybierz wiadomość po niemiecku o brakujących godzinach, kwocie przelewu, korekcie lub innej rozbieżności. Każdy wzór ma pełne tłumaczenie na polski.</p>
+    </article>
+  </div>
+  <p><a href="#poradnik">Zobacz darmowy poradnik</a></p>
 </section>
 
 <section class="card" id="kontakt">
