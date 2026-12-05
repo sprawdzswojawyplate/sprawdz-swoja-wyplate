@@ -39,6 +39,27 @@ nav {
 }
 .brand { font-size: 19px; font-weight: 700; }
 nav a { color: white; text-decoration: none; font-size: 14px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.hero-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+.hero-actions .hero-primary { background: var(--primary); }
+.hero-actions .hero-primary:hover { background: var(--primary-dark); }
+.hero-actions .hero-secondary { border-color: #accbbd; }
+.hero-actions .hero-secondary:hover { background: #22443c; }
+.hero-actions a:focus-visible { outline: 2px solid #e6f3ed; outline-offset: 3px; }
+#apka { scroll-margin-top: 18px; }
 .hero {
   background: #102b27;
   color: white;
@@ -179,7 +200,10 @@ footer {
 <header>
   <nav>
     <div class="brand">Sprawdź swoją wypłatę</div>
-    <a href="#kalkulator">Kalkulator</a>
+    <div class="nav-links">
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#apka">Apka PRO</a>
+    </div>
   </nav>
 </header>
 
@@ -188,7 +212,10 @@ footer {
     <span class="tag">Dla Polaków pracujących w Niemczech</span>
     <h1>Rozumiej swoją wypłatę. Kontroluj swoje wynagrodzenie.</h1>
     <p>Proste narzędzia i wyjaśnienia, które pomagają zrozumieć niemiecki pasek wypłaty – Lohnabrechnung.</p>
-    <a href="#kalkulator"><button type="button">Sprawdź swoje wynagrodzenie</button></a>
+    <div class="hero-actions">
+      <a class="hero-primary" href="#kalkulator">Sprawdź swoje wynagrodzenie</a>
+      <a class="hero-secondary" href="#apka">Zobacz apkę PRO</a>
+    </div>
   </div>
 </section>
 
@@ -259,7 +286,7 @@ footer {
 <section class="card" id="pro">
   <h2>Pakiet PRO – sprawdź, skąd bierze się kwota przelewu</h2>
   <p>Zapisuj zmiany i przerwy w interaktywnym dzienniku pracy. Na koniec miesiąca porównaj wyliczone brutto z paskiem, a z przewodnikiem prześledź potrącenia, zaliczki i kwotę przelewu.</p>
-  <div class="demo-pro" aria-labelledby="apka-demo-title">
+  <div class="demo-pro" id="apka" aria-labelledby="apka-demo-title">
     <img src="./assets/apka-pro-okladka.webp" width="720" height="1280" loading="lazy" decoding="async"
       alt="Kalendarz apki PRO z pięcioma zapisanymi zmianami oraz prognozą 700 euro brutto za 40 godzin.">
     <div>
