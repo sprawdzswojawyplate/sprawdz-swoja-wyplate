@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Płacometr pomaga sprawdzić niemiecką wypłatę. Oblicz brutto z godzin i dodatków, odczytaj pasek wypłaty i poznaj Grafik PRO.">
+<meta name="description" content="Płacometr pomaga sprawdzić niemiecką wypłatę. Porównaj brutto z godzin i dodatków z kwotą na niemieckim pasku wypłaty i poznaj Grafik PRO.">
 <title>Płacometr – sprawdź wypłatę w Niemczech</title>
 <style>
 :root {
@@ -196,6 +196,10 @@ button:hover { background: var(--primary-dark); }
   outline: 2px solid var(--primary-dark);
   outline-offset: 3px;
 }
+.comparison-step { margin: 14px 0 9px; font-size: 1rem; }
+.comparison-payslip { margin-top: 16px; padding: 12px 15px 15px; background: #f0f7f2; border: 1px solid var(--border); border-radius: 12px; }
+.comparison-payslip .comparison-step { margin-top: 0; }
+.comparison-payslip input { max-width: 360px; }
 .calculate { width: 100%; margin-top: 22px; }
 .results {
   display: none;
@@ -415,7 +419,7 @@ footer {
   <nav aria-label="Nawigacja główna">
     <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true">P</span>Płacometr</a>
     <div class="nav-links">
-      <a href="#kalkulator">Kalkulator</a>
+      <a href="#kalkulator">Porównaj brutto</a>
       <a href="#apka">Grafik PRO</a>
     </div>
   </nav>
@@ -426,9 +430,9 @@ footer {
     <div>
       <p class="hero-context">Dla Polaków pracujących w Niemczech</p>
       <h1 id="hero-title">Sprawdź, czy wypłata się zgadza</h1>
-      <p>Policz brutto z godzin, stawki i dodatków. Potem porównaj wynik z niemieckim paskiem wypłaty.</p>
+      <p>Sprawdź, ile brutto wynika z Twoich godzin, stawki i dodatków. Zobacz, czy ta kwota zgadza się z niemieckim paskiem wypłaty.</p>
       <div class="hero-actions">
-        <a class="hero-primary" href="#kalkulator">Policz brutto</a>
+        <a class="hero-primary" href="#kalkulator">Porównaj brutto</a>
         <a class="hero-secondary" href="#apka">Zobacz Grafik PRO</a>
       </div>
     </div>
@@ -440,7 +444,7 @@ footer {
 </section>
 
 <div class="quick-start" aria-label="Na skróty" role="navigation">
-  <a href="#kalkulator"><strong>Kalkulator brutto</strong><span>Godziny i dodatki</span></a>
+  <a href="#kalkulator"><strong>Porównywarka brutto</strong><span>Wyliczenie a pasek wypłaty</span></a>
   <a href="#poradnik"><strong>Pasek wypłaty</strong><span>Darmowy poradnik</span></a>
   <a href="#apka"><strong>Grafik PRO</strong><span>Dziennik godzin</span></a>
 </div>
@@ -448,8 +452,10 @@ footer {
 <main class="container">
 
 <section class="card" id="kalkulator">
-  <h2>Kalkulator wynagrodzenia brutto</h2>
-  <p class="subtitle">Porównaj wyliczone wynagrodzenie z kwotą Gesamtbrutto na pasku wypłaty.</p>
+  <h2>Porównywarka brutto</h2>
+  <p class="subtitle">Porównaj brutto wyliczone z Twoich godzin z kwotą Gesamtbrutto na niemieckim pasku wypłaty. W polach są przykładowe dane, które możesz zastąpić swoimi.</p>
+
+  <h3 class="comparison-step">1. Wpisz godziny, stawkę i dodatki</h3>
 
   <div class="form-grid">
     <div>
@@ -472,18 +478,20 @@ footer {
       <label for="other">Pozostałe dodatki i premie (€)</label>
       <input id="other" type="number" min="0" step="0.01" value="0">
     </div>
-    <div>
-      <label for="gross">Gesamtbrutto z paska (€)</label>
-      <input id="gross" type="number" min="0" step="0.01" value="2720">
-    </div>
   </div>
 
-  <button class="calculate" type="button" onclick="calculate()">Oblicz wynagrodzenie</button>
+  <div class="comparison-payslip">
+    <h3 class="comparison-step">2. Przepisz kwotę z paska wypłaty</h3>
+    <label for="gross">Gesamtbrutto z paska (€)</label>
+    <input id="gross" type="number" min="0" step="0.01" value="2720">
+  </div>
+
+  <button class="calculate" type="button" onclick="calculate()">Porównaj kwoty brutto</button>
 
   <div class="results" id="results" aria-live="polite">
     <h3>Wynik porównania</h3>
     <div class="result-row">
-      <span>Wyliczone Gesamtbrutto</span>
+      <span>Brutto z Twoich godzin i dodatków</span>
       <span class="result-value" id="calculated"></span>
     </div>
     <div class="result-row">
@@ -498,14 +506,14 @@ footer {
   </div>
 
   <p class="notice">
-    Kalkulator wykonuje podstawowe porównanie arytmetyczne. Nadgodziny są liczone według zwykłej stawki, a ich dodatek wpisuje się osobno. Wynik nie jest pełną kontrolą listy płac ani poradą prawną lub podatkową. Nie uwzględnia m.in. urlopu, chorobowego, rozliczeń ryczałtowych ani szczególnych zasad umowy.
+    Porównywarka zestawia kwotę z paska z Twoim wyliczeniem. Nadgodziny są liczone według zwykłej stawki, a ich dodatek wpisuje się osobno. Wynik nie jest pełną kontrolą listy płac ani poradą prawną lub podatkową. Nie uwzględnia m.in. urlopu, chorobowego, rozliczeń ryczałtowych ani szczególnych zasad umowy.
   </p>
 </section>
 
 <section class="card" id="poradnik">
   <span class="tag">Bezpłatnie</span>
   <h2>Darmowy przewodnik po niemieckim pasku wypłaty</h2>
-  <p>Poznaj najważniejsze pola niemieckiego paska wypłaty i sprawdź kwotę brutto w kalkulatorze na przykładzie. Poradnik po polsku ma 2 strony.</p>
+  <p>Poznaj najważniejsze pola niemieckiego paska wypłaty i porównaj brutto na przykładowym pasku. Poradnik po polsku ma 2 strony.</p>
   <a class="guide-download" href="./Sprawdz-swoja-wyplate-Darmowy-poradnik.pdf" download>Pobierz poradnik (PDF)</a>
 </section>
 
@@ -620,11 +628,19 @@ footer {
 
 <footer>
   <p>Płacometr. Projekt edukacyjny.</p>
-  <p>Wyniki kalkulatora mają charakter orientacyjny i nie stanowią porady prawnej, podatkowej ani księgowej.</p>
+  <p>Wyniki porównania mają charakter orientacyjny i nie stanowią porady prawnej, podatkowej ani księgowej.</p>
 </footer>
 
 <script>
 function calculate() {
+  const results = document.getElementById("results");
+  results.style.display = "none";
+  const payslipGross = document.getElementById("gross");
+  if (!payslipGross.value.trim()) {
+    alert("Wpisz kwotę Gesamtbrutto z paska wypłaty, aby porównać wyniki.");
+    payslipGross.focus();
+    return;
+  }
   const ids = ["rate", "regular", "overtime", "bonus", "other", "gross"];
   const values = ids.map(id => Number(document.getElementById(id).value));
 
@@ -657,15 +673,15 @@ function calculate() {
 
   let message = "";
   if (difference === 0) {
-    message = "Kwoty są zgodne.";
+    message = "Brutto na pasku zgadza się z wyliczeniem.";
   } else if (difference < 0) {
-    message = "Kwota na pasku jest niższa od wyliczenia. Sprawdź szczegóły rozliczenia.";
+    message = "Na pasku jest o " + euro(-difference) + " mniej, niż wynika z wpisanych danych.";
   } else {
-    message = "Kwota na pasku jest wyższa od wyliczenia. Sprawdź uwzględnione składniki.";
+    message = "Na pasku jest o " + euro(difference) + " więcej, niż wynika z wpisanych danych.";
   }
 
   document.getElementById("message").textContent = message;
-  document.getElementById("results").style.display = "block";
+  results.style.display = "block";
 }
 </script>
 <script>
