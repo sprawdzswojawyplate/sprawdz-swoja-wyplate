@@ -238,7 +238,6 @@ button:hover { background: var(--primary-dark); }
   border-radius: 12px;
   padding: 18px;
 }
-.price { font-size: 30px; font-weight: 700; color: var(--primary); }
 .tag {
   display: inline-block;
   background: #e6f3ed;
@@ -453,7 +452,7 @@ footer {
     <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true">P</span>Płacometr</a>
     <div class="nav-links">
       <a href="#kalkulator">Porównaj brutto</a>
-      <a href="#apka">Grafik PRO</a>
+      <a href="#pro">Grafik PRO</a>
     </div>
   </nav>
 </header>
@@ -466,7 +465,7 @@ footer {
       <p>Porównaj kwotę brutto z paskiem wypłaty. W Grafiku PRO zaplanujesz zmiany, a kalkulator od razu przeliczy godziny na prognozę wypłaty.</p>
       <div class="hero-actions">
         <a class="hero-primary" href="#kalkulator">Porównaj brutto</a>
-        <a class="hero-secondary" href="#apka">Zobacz Grafik PRO</a>
+        <a class="hero-secondary" href="#pro">Zobacz Grafik PRO</a>
       </div>
     </div>
     <figure class="hero-visual">
@@ -479,7 +478,7 @@ footer {
 <div class="quick-start" aria-label="Na skróty" role="navigation">
   <a href="#kalkulator"><strong>Porównywarka brutto</strong><span>Wyliczenie a pasek wypłaty</span></a>
   <a href="#poradnik"><strong>Pasek wypłaty</strong><span>Darmowy poradnik</span></a>
-  <a class="quick-start-pro" href="#apka"><strong>Grafik PRO</strong><span>Grafik zmian i kalkulator wypłaty</span></a>
+  <a class="quick-start-pro" href="#pro"><strong>Grafik PRO</strong><span>Grafik zmian i kalkulator wypłaty</span></a>
 </div>
 
 <main class="container">
@@ -551,8 +550,10 @@ footer {
 </section>
 
 <section class="card" id="pro">
-  <h2>Pakiet PRO – grafik zmian i kalkulator wypłaty</h2>
-  <p>Wpisuj zmiany w interaktywnym kalendarzu. Grafik PRO zlicza godziny po przerwach i pokazuje wypracowane brutto oraz prognozę na cały miesiąc. Po ustawieniu klasy podatkowej i ubezpieczenia możesz też oszacować netto. Do pakietu dołączony jest przewodnik po niemieckim pasku wypłaty.</p>
+  <span class="tag">Wersja testowa</span>
+  <h2>Grafik PRO – kalendarz zmian i kalkulator wypłaty</h2>
+  <p>Wpisuj zmiany w interaktywnym kalendarzu. Grafik PRO zlicza godziny po przerwach i pokazuje wypracowane brutto oraz prognozę na cały miesiąc. Po ustawieniu klasy podatkowej i ubezpieczenia możesz też oszacować netto.</p>
+  <p>Testujemy Grafik PRO w przeglądarce, także na telefonie. Pełna beta jest dostępna na zaproszenie. Poniżej możesz wypróbować demo i podzielić się opinią.</p>
   <section class="demo-pro" id="apka" aria-labelledby="apka-demo-title">
     <h3 id="apka-demo-title">Grafik PRO w praktyce</h3>
     <p class="tour-intro">Zobacz, jak z kalendarza zmian powstaje prognoza wypłaty.</p>
@@ -656,12 +657,13 @@ footer {
             </select>
           </div>
           <div>
-            <label for="demo-test-buy">Czy kupiłbyś pakiet PRO za 49 zł jednorazowo?</label>
-            <select id="demo-test-buy" required>
+            <label for="demo-test-use">Czy taki grafik przydałby Ci się w pracy?</label>
+            <select id="demo-test-use" required>
               <option value="">Wybierz odpowiedź</option>
-              <option>Tak</option>
-              <option>Chcę najpierw wypróbować pełny Grafik</option>
-              <option>Nie</option>
+              <option>Tak, używałbym go regularnie</option>
+              <option>Tak, od czasu do czasu</option>
+              <option>Może, chcę wypróbować pełną wersję</option>
+              <option>Raczej nie</option>
             </select>
           </div>
         </div>
@@ -679,12 +681,7 @@ footer {
       </form>
     </details>
   </section>
-  <p><strong class="price">49 zł</strong> <strong>jednorazowo. Bez abonamentu.</strong><br>W pakiecie otrzymasz Grafik PRO i przewodnik PDF po niemieckim pasku wypłaty.<br><small>Sprzedaż jeszcze nie ruszyła.</small></p>
   <div class="feature-grid">
-    <article class="feature">
-      <h3>14-stronicowy przewodnik PDF</h3>
-      <p>Prześledź fikcyjny pasek od brutto do przelewu. Zobacz, jak sprawdzić brakujące godziny, korektę i rozliczenie zaliczki.</p>
-    </article>
     <article class="feature">
       <h3>Grafik PRO</h3>
       <p>Sprawdzaj godziny, wypracowane brutto i prognozę. Święta mają opalizującą ramkę i własny dodatek procentowy. Możesz usunąć tylko święta, zmiany wybranego typu lub wyczyścić kalendarz. Wpisy zapisują się w przeglądarce na Twoim urządzeniu.</p>
@@ -692,14 +689,6 @@ footer {
     <article class="feature">
       <h3>Prognoza netto i przelewu</h3>
       <p>Wybierz klasę podatkową i ubezpieczenie. Grafik szacuje niemiecki podatek, składki i netto według zasad na 2026 r. Od prognozy przelewu odlicza też wpisane potrącenia po netto, np. czynsz za zakwaterowanie agencyjne.</p>
-    </article>
-    <article class="feature">
-      <h3>Niemieckie pojęcia po polsku</h3>
-      <p>Sprawdź, gdzie szukać podstawy podatku, składek i kwoty do wypłaty oraz jak porównać je z przelewem.</p>
-    </article>
-    <article class="feature">
-      <h3>Cztery wzory wiadomości do działu płac</h3>
-      <p>Wybierz wiadomość po niemiecku o brakujących godzinach, kwocie przelewu, korekcie lub innej rozbieżności. Każdy wzór ma pełne tłumaczenie na polski.</p>
     </article>
   </div>
   <p><a href="#poradnik">Zobacz darmowy poradnik</a></p>
@@ -910,12 +899,12 @@ function calculate() {
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const ease = document.getElementById("demo-test-ease").value;
-    const buy = document.getElementById("demo-test-buy").value;
+    const usage = document.getElementById("demo-test-use").value;
     const note = document.getElementById("demo-test-note").value.trim();
     const opinion = [
       "Moja opinia o demie Grafiku PRO",
       "Wykonanie zadania — " + ease,
-      "Zakup za 49 zł — " + buy,
+      "Przydatność w pracy — " + usage,
       note ? "Uwagi — " + note : ""
     ].filter(Boolean).join("\n");
     result.value = opinion;
