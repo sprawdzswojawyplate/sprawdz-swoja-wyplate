@@ -146,6 +146,15 @@ nav .brand {
 .quick-start a:focus-visible { outline: 2px solid #10513f; outline-offset: 2px; }
 .quick-start strong, .quick-start span { display: block; }
 .quick-start span { font-size: .83rem; color: #405e53; line-height: 1.3; }
+.quick-start .quick-start-pro {
+  color: #fff;
+  background: linear-gradient(125deg, #075740, #0f694f);
+  border-color: #85b99f;
+  box-shadow: 0 5px 15px #1354402b;
+}
+.quick-start .quick-start-pro:hover { background: #07523f; }
+.quick-start .quick-start-pro strong { font-size: 1.08em; }
+.quick-start .quick-start-pro span { color: #ebf9df; margin-top: 2px; font-weight: 650; }
 #apka { scroll-margin-top: 18px; }
 .container { max-width: 1050px; margin: auto; padding: 35px 20px; }
 .card {
@@ -261,9 +270,11 @@ footer {
   .nav-links a { font-size: 13px; }
   .form-grid, .feature-grid { grid-template-columns: 1fr; }
   .card { padding: 19px; }
-  .quick-start { gap: 5px; }
-  .quick-start a { padding: 8px 6px; font-size: .81rem; }
+  .quick-start { gap: 7px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick-start a { padding: 8px 9px; font-size: .81rem; }
   .quick-start span { font-size: .7rem; }
+  .quick-start .quick-start-pro { grid-column: 1 / -1; grid-row: 1; padding: 10px 12px; }
+  .quick-start .quick-start-pro span { font-size: .83rem; }
 }
 @media (max-width: 365px) {
   nav { flex-wrap: wrap; padding: 8px 0; }
@@ -468,7 +479,7 @@ footer {
 <div class="quick-start" aria-label="Na skróty" role="navigation">
   <a href="#kalkulator"><strong>Porównywarka brutto</strong><span>Wyliczenie a pasek wypłaty</span></a>
   <a href="#poradnik"><strong>Pasek wypłaty</strong><span>Darmowy poradnik</span></a>
-  <a href="#apka"><strong>Grafik PRO</strong><span>Grafik zmian i kalkulator wypłaty</span></a>
+  <a class="quick-start-pro" href="#apka"><strong>Grafik PRO</strong><span>Grafik zmian i kalkulator wypłaty</span></a>
 </div>
 
 <main class="container">
