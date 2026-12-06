@@ -415,6 +415,22 @@ footer {
 .demo-summary dt { color: #405e53; font-size: .71rem; }
 .demo-summary dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; font-size: clamp(.82rem, 1.9vw, 1.05rem); }
 .demo-caption { font-size: .82rem; }
+.demo-test { margin-top: 16px; padding-top: 14px; border-top: 1px solid #c6ddd0; scroll-margin-top: 18px; }
+.demo-test summary { width: fit-content; cursor: pointer; color: #145440; font-weight: 750; }
+.demo-test p { margin: 10px 0 0; }
+.demo-test .form-grid { margin-top: 14px; }
+.demo-test select, .demo-test textarea {
+  width: 100%; padding: 10px; border: 1px solid #bacfc3; border-radius: 9px; font: inherit;
+  color: #153b30; background: #fff;
+}
+.demo-test textarea { min-height: 88px; resize: vertical; }
+.demo-test .demo-test-detail { margin-top: 12px; }
+.demo-test .demo-test-detail label { margin-bottom: 4px; }
+.demo-test .demo-test-send { margin-top: 11px; }
+.demo-test .demo-test-preview { margin-top: 12px; }
+.demo-test .demo-test-preview[hidden] { display: none; }
+.demo-test output { display: block; color: #36574b; margin-top: 8px; }
+
 
 </style>
 </head>
@@ -612,6 +628,43 @@ footer {
       <div><dt>Prognoza brutto</dt><dd id="demo-forecast">0,00 €</dd></div>
     </dl>
     <p class="demo-caption">Przykładowe dane znikają po odświeżeniu strony.</p>
+    <details class="demo-test" id="test-grafiku">
+      <summary>Pomóż nam przetestować Grafik PRO</summary>
+      <p>W <a href="#demo-grafiku">demie powyżej</a> dodaj pięć zmian, oznacz je jako przepracowane i znajdź sumę godzin. Spróbuj zrobić to samodzielnie, a potem odpowiedz na dwa pytania.</p>
+      <form id="demo-test-form">
+        <div class="form-grid">
+          <div>
+            <label for="demo-test-ease">Czy udało Ci się wykonać zadanie?</label>
+            <select id="demo-test-ease" required>
+              <option value="">Wybierz odpowiedź</option>
+              <option>Tak, bez pomocy</option>
+              <option>Tak, ale musiałem się chwilę zastanowić</option>
+              <option>Nie udało mi się</option>
+            </select>
+          </div>
+          <div>
+            <label for="demo-test-buy">Czy kupiłbyś pakiet PRO za 49 zł jednorazowo?</label>
+            <select id="demo-test-buy" required>
+              <option value="">Wybierz odpowiedź</option>
+              <option>Tak</option>
+              <option>Chcę najpierw wypróbować pełny Grafik</option>
+              <option>Nie</option>
+            </select>
+          </div>
+        </div>
+        <div class="demo-test-detail">
+          <label for="demo-test-note">Co było niejasne lub czego Ci brakuje? (opcjonalnie)</label>
+          <textarea id="demo-test-note" maxlength="500" rows="3" placeholder="Opisz wrażenie bez danych osobowych i danych z wypłaty."></textarea>
+        </div>
+        <button class="demo-test-send" type="submit">Skopiuj opinię</button>
+        <p class="demo-caption">Wklej opinię w wiadomości do osoby, która wysłała Ci link. Strona sama jej nie wysyła.</p>
+        <output id="demo-test-status" role="status"></output>
+        <div class="demo-test-preview" id="demo-test-preview" hidden>
+          <label for="demo-test-text">Treść opinii do skopiowania</label>
+          <textarea id="demo-test-text" readonly rows="5"></textarea>
+        </div>
+      </form>
+    </details>
   </section>
   <p><strong class="price">49 zł</strong> <strong>jednorazowo. Bez abonamentu.</strong><br>W pakiecie otrzymasz Grafik PRO i przewodnik PDF po niemieckim pasku wypłaty.<br><small>Sprzedaż jeszcze nie ruszyła.</small></p>
   <div class="feature-grid">
@@ -827,6 +880,42 @@ function calculate() {
   tour.querySelector(".tour-controls").hidden = false;
   toggle.hidden = false;
   setPlaying(playing);
+})();
+</script>
+<script>
+(() => {
+  const details = document.getElementById("test-grafiku");
+  const form = document.getElementById("demo-test-form");
+  const result = document.getElementById("demo-test-text");
+  const status = document.getElementById("demo-test-status");
+  function openFromLink() {
+    if (location.hash === "#test-grafiku") details.open = true;
+  }
+  openFromLink();
+  window.addEventListener("hashchange", openFromLink);
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const ease = document.getElementById("demo-test-ease").value;
+    const buy = document.getElementById("demo-test-buy").value;
+    const note = document.getElementById("demo-test-note").value.trim();
+    const opinion = [
+      "Moja opinia o demie Grafiku PRO",
+      "Wykonanie zadania — " + ease,
+      "Zakup za 49 zł — " + buy,
+      note ? "Uwagi — " + note : ""
+    ].filter(Boolean).join("\n");
+    result.value = opinion;
+    document.getElementById("demo-test-preview").hidden = false;
+    try {
+      await navigator.clipboard.writeText(opinion);
+      status.textContent = "Opinia jest w schowku. Możesz wkleić ją do wiadomości.";
+    } catch {
+      status.textContent = "Zaznaczyłem tekst. Skopiuj go i wklej do wiadomości.";
+      result.focus();
+      result.select();
+    }
+  });
 })();
 </script>
 </body>
