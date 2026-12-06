@@ -356,6 +356,11 @@ footer {
   .tour-slide { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .tour-slide img { grid-area: 2 / 1; max-width: 222px; }
   .tour-copy { grid-area: 1 / 1; min-height: 111px; }
+  .tour-position { display: contents; }
+  .tour-dots { grid-area: 1 / 1 / 2 / 4; }
+  #tour-prev { grid-area: 2 / 1; }
+  .tour-count { grid-area: 2 / 2; text-align: center; }
+  #tour-next { grid-area: 2 / 3; }
 }
 @media (max-width: 365px) {
   .tour-copy { min-height: 137px; }
@@ -524,31 +529,39 @@ footer {
     <h3 id="apka-demo-title">Grafik PRO w praktyce</h3>
     <div class="product-tour" id="product-tour" aria-roledescription="pokaz slajdów" role="region" aria-label="Obsługa Grafiku PRO">
       <div class="tour-viewport">
-      <figure class="tour-slide" id="tour-slide-1" role="group" aria-roledescription="slajd" aria-label="1 z 7">
-        <figcaption class="tour-copy"><h4>Zaznacz kilka dni naraz</h4><p>Wybierz pojedyncze daty, przeciągnij po tygodniu albo użyj przycisku „Pon. – pt.”.</p></figcaption>
-        <img src="./assets/grafik-pro-pokaz/wybor-dni.webp" width="383" height="690" loading="lazy" decoding="async" alt="Pięć zaznaczonych dni w kalendarzu.">
+      <figure class="tour-slide" id="tour-slide-1" role="group" aria-roledescription="slajd" aria-label="1 z 9">
+        <figcaption class="tour-copy"><h4>Ustaw własną stawkę i dodatki</h4><p>W „Stawka i dodatki” wpisujesz swoją stawkę za godzinę, procent dodatku za nadgodziny i pozostałe dodatki brutto za wybrany miesiąc. Grafik przelicza prognozę po zapisaniu.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/stawka.webp" width="383" height="690" loading="lazy" decoding="async" alt="Formularz Stawka i dodatki z przykładową stawką 17,50 euro za godzinę oraz polami dodatków.">
       </figure>
-      <figure class="tour-slide" id="tour-slide-2" role="group" aria-roledescription="slajd" aria-label="2 z 7" hidden>
+      <figure class="tour-slide" id="tour-slide-2" role="group" aria-roledescription="slajd" aria-label="2 z 9" hidden>
+        <figcaption class="tour-copy"><h4>Zaznacz kilka dni naraz</h4><p>Wybierz pojedyncze daty, przeciągnij po tygodniu albo użyj przycisku „Pon. – pt.”.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/wybor-dni.webp" width="383" height="690" loading="eager" decoding="async" alt="Pięć zaznaczonych dni w kalendarzu.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-3" role="group" aria-roledescription="slajd" aria-label="3 z 9" hidden>
         <figcaption class="tour-copy"><h4>Zapisz cały tydzień za jednym razem</h4><p>Ustaw godziny i przerwę raz dla wszystkich wybranych dni. Przy pracy zmianowej możesz używać szablonów i rotacji A/B.</p></figcaption>
         <img src="./assets/grafik-pro-pokaz/grafik.webp" width="383" height="690" loading="eager" decoding="async" alt="Pięć zaplanowanych zmian zaznaczonych na jasnożółto.">
       </figure>
-      <figure class="tour-slide" id="tour-slide-3" role="group" aria-roledescription="slajd" aria-label="3 z 7" hidden>
+      <figure class="tour-slide" id="tour-slide-4" role="group" aria-roledescription="slajd" aria-label="4 z 9" hidden>
         <figcaption class="tour-copy"><h4>Potwierdź przepracowane zmiany</h4><p>Zaznacz dni, w których była praca, i użyj jednej fajeczki. Po zapisaniu zmiany pojawią się na jasnozielono.</p></figcaption>
         <img src="./assets/grafik-pro-pokaz/potwierdzenie.webp" width="383" height="690" loading="eager" decoding="async" alt="Trzy wybrane dni i przycisk potwierdzenia przepracowanych zmian.">
       </figure>
-      <figure class="tour-slide" id="tour-slide-4" role="group" aria-roledescription="slajd" aria-label="4 z 7" hidden>
+      <figure class="tour-slide" id="tour-slide-5" role="group" aria-roledescription="slajd" aria-label="5 z 9" hidden>
         <figcaption class="tour-copy"><h4>Oznacz święto i dodaj procent</h4><p>Świąteczny dzień ma opalizującą ramkę. Kolor w środku nadal pokazuje, czy zmiana jest zaplanowana, czy przepracowana.</p></figcaption>
         <img src="./assets/grafik-pro-pokaz/swieto.webp" width="383" height="690" loading="eager" decoding="async" alt="Dzień świąteczny z opalizującą ramką i przykładowym dodatkiem 100%.">
       </figure>
-      <figure class="tour-slide" id="tour-slide-5" role="group" aria-roledescription="slajd" aria-label="5 z 7" hidden>
+      <figure class="tour-slide" id="tour-slide-6" role="group" aria-roledescription="slajd" aria-label="6 z 9" hidden>
+        <figcaption class="tour-copy"><h4>Wybierz klasę podatkową i ubezpieczenie</h4><p>W „Rozliczenie → Więcej opcji” wybierasz klasę podatkową, rodzaj ubezpieczenia i ustawienia składek. Grafik szacuje netto według niemieckich zasad na 2026 r.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/podatki.webp" width="383" height="690" loading="eager" decoding="async" alt="Ustawienia prognozy netto pokazujące klasę podatkową, ubezpieczenie zdrowotne i składkę pielęgnacyjną.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-7" role="group" aria-roledescription="slajd" aria-label="7 z 9" hidden>
         <figcaption class="tour-copy"><h4>Uwzględnij potrącenie za zakwaterowanie</h4><p>Wpisz kwotę, jeśli agencja odlicza ją od wypłaty. Pole można zostawić puste.</p></figcaption>
         <img src="./assets/grafik-pro-pokaz/zakwaterowanie.webp" width="383" height="690" loading="eager" decoding="async" alt="Pole zakwaterowania agencyjnego z przykładową kwotą 200 euro.">
       </figure>
-      <figure class="tour-slide" id="tour-slide-6" role="group" aria-roledescription="slajd" aria-label="6 z 7" hidden>
+      <figure class="tour-slide" id="tour-slide-8" role="group" aria-roledescription="slajd" aria-label="8 z 9" hidden>
         <figcaption class="tour-copy"><h4>Porównaj netto z prognozą przelewu</h4><p>Na przykładzie po odjęciu 200 € za zakwaterowanie z 2 099,52 € netto zostaje 1 899,52 € do przelewu.</p></figcaption>
         <img src="./assets/grafik-pro-pokaz/przelew.webp" width="383" height="690" loading="eager" decoding="async" alt="Wynik prognozy netto i przelewu z uwzględnieniem zakwaterowania.">
       </figure>
-      <figure class="tour-slide" id="tour-slide-7" role="group" aria-roledescription="slajd" aria-label="7 z 7" hidden>
+      <figure class="tour-slide" id="tour-slide-9" role="group" aria-roledescription="slajd" aria-label="9 z 9" hidden>
         <figcaption class="tour-copy"><h4>Usuń tylko wybrane wpisy</h4><p>Możesz zdjąć samo oznaczenie święta, wyczyścić wybrane dni albo cały kalendarz.</p></figcaption>
         <img src="./assets/grafik-pro-pokaz/czyszczenie.webp" width="383" height="690" loading="eager" decoding="async" alt="Okno czyszczenia kalendarza z wybraną opcją usunięcia oznaczenia święta.">
       </figure>
@@ -557,15 +570,17 @@ footer {
         <button class="tour-arrow" type="button" id="tour-prev" aria-label="Poprzedni slajd"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="tour-position">
           <div class="tour-dots" role="group" aria-label="Wybierz slajd">
-        <button class="tour-dot" type="button" data-tour-dot="0" aria-label="Slajd 1 z 7" aria-current="true"></button>
-        <button class="tour-dot" type="button" data-tour-dot="1" aria-label="Slajd 2 z 7"></button>
-        <button class="tour-dot" type="button" data-tour-dot="2" aria-label="Slajd 3 z 7"></button>
-        <button class="tour-dot" type="button" data-tour-dot="3" aria-label="Slajd 4 z 7"></button>
-        <button class="tour-dot" type="button" data-tour-dot="4" aria-label="Slajd 5 z 7"></button>
-        <button class="tour-dot" type="button" data-tour-dot="5" aria-label="Slajd 6 z 7"></button>
-        <button class="tour-dot" type="button" data-tour-dot="6" aria-label="Slajd 7 z 7"></button>
+        <button class="tour-dot" type="button" data-tour-dot="0" aria-label="Slajd 1 z 9" aria-current="true"></button>
+        <button class="tour-dot" type="button" data-tour-dot="1" aria-label="Slajd 2 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="2" aria-label="Slajd 3 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="3" aria-label="Slajd 4 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="4" aria-label="Slajd 5 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="5" aria-label="Slajd 6 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="6" aria-label="Slajd 7 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="7" aria-label="Slajd 8 z 9"></button>
+        <button class="tour-dot" type="button" data-tour-dot="8" aria-label="Slajd 9 z 9"></button>
           </div>
-          <span class="tour-count" id="tour-count">1 / 7</span>
+          <span class="tour-count" id="tour-count">1 / 9</span>
         </div>
         <button class="tour-arrow" type="button" id="tour-next" aria-label="Następny slajd"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
