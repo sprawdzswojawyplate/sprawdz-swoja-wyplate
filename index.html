@@ -265,25 +265,97 @@ footer {
   nav { flex-wrap: wrap; padding: 8px 0; }
 }
 
+
 .demo-pro {
-  display: grid;
-  grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(18px, 4vw, 42px);
   margin: 24px 0;
-  padding: clamp(15px, 3vw, 26px);
+  padding: clamp(13px, 3vw, 26px);
   border-radius: 18px;
   background: #e8f3ec;
 }
-.demo-pro img {
-  display: block;
-  width: 100%;
-  height: auto;
+.demo-pro h3 { margin: 0 0 12px; font-size: clamp(21px, 3vw, 30px); line-height: 1.18; }
+.product-tour { border: 1px solid #c6ddd0; border-radius: 15px; background: #f5faf6; overflow: hidden; }
+.tour-viewport { background: #e0eee4; }
+.tour-slide {
+  display: grid;
+  grid-template-columns: minmax(180px, 235px) minmax(0, 1fr);
+  gap: clamp(14px, 5vw, 55px);
+  align-items: center;
   margin: 0;
-  border-radius: 12px;
+  padding: clamp(12px, 3vw, 22px);
 }
-.demo-pro h3 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 30px); line-height: 1.18; }
-.demo-pro p { margin: 0 0 14px; }
+.tour-slide img {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 235px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #b9d2c3;
+  border-radius: 12px;
+  box-shadow: 0 9px 22px #21463818;
+}
+.tour-copy { grid-area: 1 / 2; }
+.tour-copy h4 { margin: 0 0 8px; font-size: clamp(20px, 3vw, 30px); line-height: 1.14; color: #102b27; }
+.tour-copy p { margin: 0; color: #314e43; }
+.tour-controls {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 0;
+}
+.tour-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+#tour-next svg { transform: rotate(180deg); }
+.tour-position { display: grid; justify-items: center; gap: 2px; min-width: 0; }
+.tour-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+.tour-dot {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+}
+.tour-dot:hover { background: #e0eee4; }
+.tour-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid #668677;
+  border-radius: 50%;
+}
+.tour-dot[aria-current]::before { background: #09604b; border-color: #09604b; width: 10px; height: 10px; }
+.tour-count { color: #36574b; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.tour-toggle {
+  display: block;
+  padding: 8px 10px;
+  min-height: 32px;
+  margin: 4px auto 5px;
+  background: transparent;
+  color: #145440;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: .83rem;
+}
+.tour-toggle:hover { background: #e0eee4; }
+.product-tour button:focus-visible { outline: 2px solid #123c31; outline-offset: 2px; }
+.product-tour [hidden] { display: none; }
+.tour-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tour-cta { margin-top: 13px; }
+@media (max-width: 560px) {
+  .tour-slide { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tour-slide img { grid-area: 2 / 1; max-width: 222px; }
+  .tour-copy { grid-area: 1 / 1; min-height: 111px; }
+}
+@media (max-width: 365px) {
+  .tour-copy { min-height: 137px; }
+}
 .calendar-demo {
   margin: 24px 0 28px;
   padding: clamp(14px, 3vw, 24px);
@@ -334,10 +406,7 @@ footer {
 .demo-summary dt { color: #405e53; font-size: .71rem; }
 .demo-summary dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; font-size: clamp(.82rem, 1.9vw, 1.05rem); }
 .demo-caption { font-size: .82rem; }
-@media (max-width: 560px) {
-  .demo-pro { grid-template-columns: minmax(0, 1fr); }
-  .demo-pro img { width: min(100%, 235px); margin-inline: auto; }
-}
+
 </style>
 </head>
 <body>
@@ -443,15 +512,60 @@ footer {
 <section class="card" id="pro">
   <h2>Pakiet PRO – sprawdź, skąd bierze się kwota przelewu</h2>
   <p>Zapisuj zmiany i przerwy, sprawdzaj wypracowane brutto i oszacuj, ile wpłynie na konto. Gdy dostaniesz niemiecki pasek wypłaty, porównaj go z wyliczeniem i sprawdź poszczególne pozycje w przewodniku.</p>
-  <div class="demo-pro" id="apka" aria-labelledby="apka-demo-title">
-    <img src="./assets/apka-pro-okladka.webp" width="720" height="1280" loading="lazy" decoding="async"
-      alt="Podgląd mobilnego kalendarza zmian w Grafiku PRO.">
-    <div>
-      <h3 id="apka-demo-title">Grafik PRO w praktyce</h3>
-      <p>Zaznacz kilka dni naraz, ułóż grafik i potwierdź przepracowane zmiany jednym kliknięciem. Przy pracy na zmiany możesz zapisać dwa szablony i układać grafik w rotacji A/B.</p>
-      <a class="guide-download" href="#demo-grafiku">Wypróbuj darmowe demo</a>
+  <section class="demo-pro" id="apka" aria-labelledby="apka-demo-title">
+    <h3 id="apka-demo-title">Grafik PRO w praktyce</h3>
+    <div class="product-tour" id="product-tour" aria-roledescription="pokaz slajdów" role="region" aria-label="Obsługa Grafiku PRO">
+      <div class="tour-viewport">
+      <figure class="tour-slide" id="tour-slide-1" role="group" aria-roledescription="slajd" aria-label="1 z 7">
+        <figcaption class="tour-copy"><h4>Zaznacz kilka dni naraz</h4><p>Wybierz pojedyncze daty, przeciągnij po tygodniu albo użyj przycisku „Pon. – pt.”.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/wybor-dni.webp" width="383" height="690" loading="lazy" decoding="async" alt="Pięć zaznaczonych dni w kalendarzu.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-2" role="group" aria-roledescription="slajd" aria-label="2 z 7" hidden>
+        <figcaption class="tour-copy"><h4>Zapisz cały tydzień za jednym razem</h4><p>Ustaw godziny i przerwę raz dla wszystkich wybranych dni. Przy pracy zmianowej możesz używać szablonów i rotacji A/B.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/grafik.webp" width="383" height="690" loading="eager" decoding="async" alt="Pięć zaplanowanych zmian zaznaczonych na jasnożółto.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-3" role="group" aria-roledescription="slajd" aria-label="3 z 7" hidden>
+        <figcaption class="tour-copy"><h4>Potwierdź przepracowane zmiany</h4><p>Zaznacz dni, w których była praca, i użyj jednej fajeczki. Po zapisaniu zmiany pojawią się na jasnozielono.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/potwierdzenie.webp" width="383" height="690" loading="eager" decoding="async" alt="Trzy wybrane dni i przycisk potwierdzenia przepracowanych zmian.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-4" role="group" aria-roledescription="slajd" aria-label="4 z 7" hidden>
+        <figcaption class="tour-copy"><h4>Oznacz święto i dodaj procent</h4><p>Świąteczny dzień ma opalizującą ramkę. Kolor w środku nadal pokazuje, czy zmiana jest zaplanowana, czy przepracowana.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/swieto.webp" width="383" height="690" loading="eager" decoding="async" alt="Dzień świąteczny z opalizującą ramką i przykładowym dodatkiem 100%.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-5" role="group" aria-roledescription="slajd" aria-label="5 z 7" hidden>
+        <figcaption class="tour-copy"><h4>Uwzględnij potrącenie za zakwaterowanie</h4><p>Wpisz kwotę, jeśli agencja odlicza ją od wypłaty. Pole można zostawić puste.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/zakwaterowanie.webp" width="383" height="690" loading="eager" decoding="async" alt="Pole zakwaterowania agencyjnego z przykładową kwotą 200 euro.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-6" role="group" aria-roledescription="slajd" aria-label="6 z 7" hidden>
+        <figcaption class="tour-copy"><h4>Porównaj netto z prognozą przelewu</h4><p>Na przykładzie po odjęciu 200 € za zakwaterowanie z 2 099,52 € netto zostaje 1 899,52 € do przelewu.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/przelew.webp" width="383" height="690" loading="eager" decoding="async" alt="Wynik prognozy netto i przelewu z uwzględnieniem zakwaterowania.">
+      </figure>
+      <figure class="tour-slide" id="tour-slide-7" role="group" aria-roledescription="slajd" aria-label="7 z 7" hidden>
+        <figcaption class="tour-copy"><h4>Usuń tylko wybrane wpisy</h4><p>Możesz zdjąć samo oznaczenie święta, wyczyścić wybrane dni albo cały kalendarz.</p></figcaption>
+        <img src="./assets/grafik-pro-pokaz/czyszczenie.webp" width="383" height="690" loading="eager" decoding="async" alt="Okno czyszczenia kalendarza z wybraną opcją usunięcia oznaczenia święta.">
+      </figure>
+      </div>
+      <div class="tour-controls" hidden>
+        <button class="tour-arrow" type="button" id="tour-prev" aria-label="Poprzedni slajd"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="tour-position">
+          <div class="tour-dots" role="group" aria-label="Wybierz slajd">
+        <button class="tour-dot" type="button" data-tour-dot="0" aria-label="Slajd 1 z 7" aria-current="true"></button>
+        <button class="tour-dot" type="button" data-tour-dot="1" aria-label="Slajd 2 z 7"></button>
+        <button class="tour-dot" type="button" data-tour-dot="2" aria-label="Slajd 3 z 7"></button>
+        <button class="tour-dot" type="button" data-tour-dot="3" aria-label="Slajd 4 z 7"></button>
+        <button class="tour-dot" type="button" data-tour-dot="4" aria-label="Slajd 5 z 7"></button>
+        <button class="tour-dot" type="button" data-tour-dot="5" aria-label="Slajd 6 z 7"></button>
+        <button class="tour-dot" type="button" data-tour-dot="6" aria-label="Slajd 7 z 7"></button>
+          </div>
+          <span class="tour-count" id="tour-count">1 / 7</span>
+        </div>
+        <button class="tour-arrow" type="button" id="tour-next" aria-label="Następny slajd"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <button class="tour-toggle" type="button" id="tour-toggle" hidden>Wstrzymaj pokaz</button>
+      <p class="tour-announcement" id="tour-announcement" role="status"></p>
     </div>
-  </div>
+    <a class="guide-download tour-cta" href="#demo-grafiku">Wypróbuj darmowe demo</a>
+  </section>
   <section class="calendar-demo" id="demo-grafiku" aria-labelledby="demo-title">
     <h3 id="demo-title">Wypróbuj Grafik PRO na przykładowym tygodniu</h3>
     <p class="demo-intro">Zaznacz dni i dodaj zmiany. Potem zaznacz je ponownie, żeby potwierdzić pracę lub dodać święto. Demo używa stawki 17,50 €/h, zmian po 8 godzin po przerwie i przykładowego dodatku świątecznego 100%.</p>
@@ -611,5 +725,78 @@ function calculate() {
 })();
 </script>
 
+<script>
+(() => {
+  const tour = document.getElementById("product-tour");
+  const slides = [...tour.querySelectorAll(".tour-slide")];
+  const dots = [...tour.querySelectorAll("[data-tour-dot]")];
+  const counter = document.getElementById("tour-count");
+  const toggle = document.getElementById("tour-toggle");
+  const announcement = document.getElementById("tour-announcement");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let playing = !reduceMotion.matches;
+  let active = 0;
+  let timeout;
+  let visible = !("IntersectionObserver" in window);
+  let hovered = false;
+
+  function schedule() {
+    clearTimeout(timeout);
+    if (playing && visible && !hovered && !document.hidden) {
+      timeout = setTimeout(() => show(active + 1), 8500);
+    }
+  }
+  function setPlaying(enabled) {
+    playing = enabled;
+    toggle.textContent = playing ? "Wstrzymaj pokaz" : "Wznów pokaz";
+    schedule();
+  }
+  function show(index, manual = false) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, position) => { slide.hidden = position !== active; });
+    dots.forEach((dot, position) => {
+      if (position === active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    counter.textContent = (active + 1) + " / " + slides.length;
+    if (manual) {
+      setPlaying(false);
+      announcement.textContent = "Slajd " + (active + 1) + " z " + slides.length + ". " +
+        slides[active].querySelector("h4").textContent;
+    } else {
+      schedule();
+    }
+  }
+  document.getElementById("tour-prev").addEventListener("click", () => show(active - 1, true));
+  document.getElementById("tour-next").addEventListener("click", () => show(active + 1, true));
+  dots.forEach((dot, index) => dot.addEventListener("click", () => show(index, true)));
+  toggle.addEventListener("click", () => setPlaying(!playing));
+  tour.addEventListener("focusin", event => {
+    if (event.target !== toggle && !tour.contains(event.relatedTarget)) setPlaying(false);
+  });
+  tour.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") { hovered = true; schedule(); }
+  });
+  tour.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse") { hovered = false; schedule(); }
+  });
+  tour.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    show(active + (event.key === "ArrowLeft" ? -1 : 1), true);
+  });
+  document.addEventListener("visibilitychange", schedule);
+  reduceMotion.addEventListener?.("change", event => { if (event.matches) setPlaying(false); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.25 }).observe(tour);
+  }
+  tour.querySelector(".tour-controls").hidden = false;
+  toggle.hidden = false;
+  setPlaying(playing);
+})();
+</script>
 </body>
 </html>
